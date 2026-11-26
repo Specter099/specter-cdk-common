@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=83"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "specter-cdk-common"
+version = "0.1.0"
+description = "Hardened S3, Lambda and KMS CDK constructs plus cdk-nag and tagging helpers"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "aws-cdk-lib>=2.244,<2.271",
+    "constructs>=10.6,<10.9",
+    "cdk-nag>=2.37.55,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.0.2,<9.2.0",
+    "ruff~=0.6",
+    "pip-audit~=2.7",
+]
+
+[tool.setuptools.packages.find]
+include = ["specter_cdk_common*"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = [".venv", "cdk.out"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "S"]
+ignore = ["E501", "S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+# CDK's convention is one `from aws_cdk import (..., foo as bar, ...)` block.
+"specter_cdk_common/*.py" = ["I001"]

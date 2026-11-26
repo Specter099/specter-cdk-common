@@ -1,0 +1,18 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - "**/*.md"
+      - "LICENSE"
+
+jobs:
+  ci:
+    uses: Specter099/.github/.github/workflows/python-ci.yml@main
+    permissions:
+      contents: read
+      id-token: write
+      pull-requests: read
+    with:
+      python-versions: '["3.12","3.13"]'
