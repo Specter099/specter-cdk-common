@@ -11,6 +11,7 @@ from aws_cdk import (
     aws_kms as kms,
     aws_s3 as s3,
 )
+from cdk_nag import NagPackSuppression, NagSuppressions
 from constructs import Construct
 
 _PREFIX_RE = re.compile(r"^[a-z0-9]([a-z0-9-]*[a-z0-9])?$")
@@ -49,7 +50,8 @@ class SecureBucket(s3.Bucket):
 
     Defaults: block all public access, enforce SSL, bucket-owner-enforced ownership,
     versioning on, S3-managed encryption (or the KMS key passed in), and RETAIN on
-    delete. Set ``is_log_target=True`` on a bucket that receives S3 server access logs
+    delete. AwsSolutions-S1 (no access logs) is suppressed with a reason when no
+    ``access_logs_bucket`` is passed. Set ``is_log_target=True`` on a bucket that receives S3 server access logs
     (switches ownership to BucketOwnerPreferred, which log delivery needs). Override ``removal_policy`` with DESTROY (plus ``auto_delete_objects``)
     only for disposable data.
     """
@@ -123,3 +125,14 @@ class SecureBucket(s3.Bucket):
             auto_delete_objects=auto_delete_objects,
             **kwargs,
         )
+
+        if access_logs_bucket is None:
+            reason = (
+                "Receives logs, so it does not log to itself"
+                if is_log_target
+                else "No access_logs_bucket was passed; pass one to enable server access logging"
+            )
+            NagSuppressions.add_resource_suppressions(
+                self,
+                [NagPackSuppression(id="AwsSolutions-S1", reason=reason)],
+            )
