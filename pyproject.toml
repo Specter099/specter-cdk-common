@@ -9,7 +9,7 @@ description = "Hardened S3, Lambda and KMS CDK constructs plus cdk-nag and taggi
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-    "aws-cdk-lib>=2.244,<2.271",
+    "aws-cdk-lib>=2.244,<2.280",
     "constructs>=10.6,<10.9",
     "cdk-nag>=2.37.55,<3",
 ]
