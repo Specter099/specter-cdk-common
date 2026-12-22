@@ -8,3 +8,7 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # cdk-nag 3 removed NagSuppressions, which every construct here uses. See CLAUDE.md.
+      - dependency-name: cdk-nag
+        update-types: ["version-update:semver-major"]
