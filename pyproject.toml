@@ -9,6 +9,8 @@ description = "Hardened S3, Lambda and KMS CDK constructs plus cdk-nag and taggi
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+    # Newer releases add a Python runtime above 3.14, so AwsSolutions-L1 rejects SecureFunction's
+    # default. Raise this cap together with that default (2.279.0 fails the nag test).
     "aws-cdk-lib>=2.244,<2.271",
     "constructs>=10.6,<10.9",
     "cdk-nag>=2.37.55,<3",
@@ -16,7 +18,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
-    "pytest>=9.0.2,<9.2.0",
+    "pytest>=9.0.2,<9.3.0",
     "ruff~=0.6",
     "pip-audit~=2.7",
 ]
