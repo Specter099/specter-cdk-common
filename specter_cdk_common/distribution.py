@@ -43,7 +43,7 @@ def _require_https(name: str, behavior: cloudfront.BehaviorOptions) -> None:
 class SecureDistribution(cloudfront.Distribution):
     """``cloudfront.Distribution`` that refuses plain-HTTP viewers and sets sane defaults.
 
-    Defaults: TLS 1.2 (2021 policy) when a custom ``certificate`` is attached, HTTP/2 and
+    Defaults: TLS 1.3 only (2025 policy) when a custom ``certificate`` is attached, HTTP/2 and
     HTTP/3, IPv6, price class 100 and ``index.html`` as the root object. Passing
     ``log_bucket`` turns on standard logging under ``log_file_prefix``.
 
@@ -87,7 +87,7 @@ class SecureDistribution(cloudfront.Distribution):
 
         if certificate is not None:
             kwargs.setdefault(
-                "minimum_protocol_version", cloudfront.SecurityPolicyProtocol.TLS_V1_2_2021
+                "minimum_protocol_version", cloudfront.SecurityPolicyProtocol.TLS_V1_3_2025
             )
         if log_bucket is not None:
             kwargs["enable_logging"] = True

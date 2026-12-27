@@ -7,7 +7,7 @@ Hardened CDK (Python) constructs and helpers that every Specter099 stack was re-
 | `SecureBucket` | SSL only, block public access, encryption, versioning, 30-day noncurrent expiry, RETAIN, and the `{purpose}-{account-id}-{region}-an` name through S3's account-regional namespace |
 | `SecureKey` | KMS key with rotation on, `alias/<alias>`, RETAIN |
 | `SecureFunction` | Lambda with X-Ray tracing, ARM64, an explicit log group with retention, and the IAM4/IAM5 nag suppressions its defaults need |
-| `SecureDistribution` / `secure_s3_behavior` | CloudFront that rejects plain-HTTP behaviors, TLS 1.2 (2021) with a custom certificate, HTTP/2+3, IPv6, price class 100, optional logging, and an OAC S3 behavior helper |
+| `SecureDistribution` / `secure_s3_behavior` | CloudFront that rejects plain-HTTP behaviors, TLS 1.3 only (2025) with a custom certificate, HTTP/2+3, IPv6, price class 100, optional logging, and an OAC S3 behavior helper |
 | `enable_nag` / `suppress_lambda_basic_execution` | AWS Solutions rule pack and a reasoned IAM4 suppression for other Lambdas |
 | `apply_standard_tags` | `Project` plus extra tags on a scope |
 
