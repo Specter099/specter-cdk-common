@@ -40,7 +40,7 @@ def test_defaults_with_certificate():
     assert cfg["IPV6Enabled"] is True
     assert cfg["PriceClass"] == "PriceClass_100"
     assert cfg["DefaultRootObject"] == "index.html"
-    assert cfg["ViewerCertificate"]["MinimumProtocolVersion"] == "TLSv1.2_2021"
+    assert cfg["ViewerCertificate"]["MinimumProtocolVersion"] == "TLSv1.3_2025"
     assert cfg["DefaultCacheBehavior"]["ViewerProtocolPolicy"] == "redirect-to-https"
     assert cfg["DefaultCacheBehavior"]["Compress"] is True
 
